@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Memory Matrix - Pattern Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-pattern"></div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <div class="game-wrapper">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-shine"></div>
+            <h1 class="game-title">
+                <span class="title-icon">🧠</span>
+                MEMORY MATRIX
+            </h1>
+            <p class="game-tagline">// WATCH • REMEMBER • REPEAT //</p>
+        </header>
+
+        <!-- Stats Panel -->
+        <div class="stats-panel">
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <span class="stat-label">LEVEL</span>
+                    <span class="stat-value" id="levelDisplay">1</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-content">
+                    <span class="stat-label">SCORE</span>
+                    <span class="stat-value" id="scoreDisplay">0</span>
+                </div>
+            </div>
+            
+            <div class="stat-card highlight">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-content">
+                    <span class="stat-label">BEST</span>
+                    <span class="stat-value" id="bestDisplay">0</span>
+                </div>
+            </div>
+
+            <div class="stat-card lives">
+                <div class="stat-icon">❤️</div>
+                <div class="stat-content">
+                    <span class="stat-label">LIVES</span>
+                    <div class="lives-display" id="livesDisplay">
+                        <span class="life">❤️</span>
+                        <span class="life">❤️</span>
+                        <span class="life">❤️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Status Message -->
+        <div class="game-status" id="gameStatus">
+            <div class="status-pulse"></div>
+            <div class="status-text">Click START to begin!</div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="game-board">
+            <div class="pattern-grid" id="patternGrid">
+                <button class="pattern-tile" data-index="0" data-color="red">
+                    <div class="tile-inner">
+                        <div class="tile-shine"></div>
+                    </div>
+                    <div class="tile-glow"></div>
+                </button>
+                <button class="pattern-tile" data-index="1" data-color="blue">
+                    <div class="tile-inner">
+                        <div class="tile-shine"></div>
+                    </div>
+                    <div class="tile-glow"></div>
+                </button>
+                <button class="pattern-tile" data-index="2" data-color="green">
+                    <div class="tile-inner">
+                        <div class="tile-shine"></div>
+                    </div>
+                    <div class="tile-glow"></div>
+                </button>
+                <button class="pattern-tile" data-index="3" data-color="yellow">
+                    <div class="tile-inner">
+                        <div class="tile-shine"></div>
+                    </div>
+                    <div class="tile-glow"></div>
+                </button>
+                <button class="pattern-tile" data-index="4" data-color="purple">
+                    <div class="tile-inner">
+                        <div class="tile-shine"></div>
+                    </div>
+                    <div class="tile-glow"></div>
+                </button>
+                <button class="pattern-tile" data-index="5" data-color="orange">
+                    <div class="tile-inner">
+                        <div class="tile-shine"></div>
+                    </div>
+                    <div class="tile-glow"></div>
+                </button>
+                <button class="pattern-tile" data-index="6" data-color="pink">
+                    <div class="tile-inner">
+                        <div class="tile-shine"></div>
+                    </div>
+                    <div class="tile-glow"></div>
+                </button>
+                <button class="pattern-tile" data-index="7" data-color="cyan">
+                    <div class="tile-inner">
+                        <div class="tile-shine"></div>
+                    </div>
+                    <div class="tile-glow"></div>
+                </button>
+                <button class="pattern-tile" data-index="8" data-color="lime">
+                    <div class="tile-inner">
+                        <div class="tile-shine"></div>
+                    </div>
+                    <div class="tile-glow"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Control Buttons -->
+        <div class="controls">
+            <button class="control-btn start-btn" id="startBtn">
+                <span class="btn-icon">▶️</span>
+                START GAME
+            </button>
+            <button class="control-btn reset-btn" id="resetBtn">
+                <span class="btn-icon">🔄</span>
+                RESET
+            </button>
+        </div>
+
+        <!-- Difficulty Selector -->
+        <div class="difficulty-panel">
+            <span class="difficulty-label">DIFFICULTY:</span>
+            <button class="difficulty-btn active" data-difficulty="easy">EASY</button>
+            <button class="difficulty-btn" data-difficulty="medium">MEDIUM</button>
+            <button class="difficulty-btn" data-difficulty="hard">HARD</button>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div class="modal" id="gameOverModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-icon">💥</span>
+                <h2>GAME OVER!</h2>
+            </div>
+            <div class="modal-body">
+                <div class="final-stats">
+                    <div class="final-stat">
+                        <span class="final-label">Final Level:</span>
+                        <span class="final-value" id="finalLevel">0</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-label">Final Score:</span>
+                        <span class="final-value" id="finalScore">0</span>
+                    </div>
+                    <div class="final-stat highlight-stat" id="newRecordBadge" style="display: none;">
+                        <span class="badge-icon">🎉</span>
+                        <span class="badge-text">NEW RECORD!</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn" id="playAgainBtn">
+                    <span class="btn-icon">🎮</span>
+                    PLAY AGAIN
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
